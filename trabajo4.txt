@@ -1,0 +1,237 @@
+#1crear una lista con las notas de 10 estudiantes. 
+#mostrar la lista completa. 
+#calcular y mostrar el promedio 
+#indicar la nota mas alta y la mas baja. 
+
+#creamos una lista de las notas de los alumnos 
+
+notas =[7, 9, 4, 10, 6, 8, 5, 3, 9, 7]
+
+#mostramos la lista completa 
+
+print("notas de los estudiantes:",notas)
+
+#calculamos y mostramos el promedio 
+
+promedio = sum(notas) / len(notas)
+print ("promedio de las notas:", promedio)
+
+#indicamos la nota alta y baja 
+
+nota_maxima = max(notas)
+nota_minima = min(notas) 
+
+print("nota mas alta:", nota_maxima)
+print("nota mas baja:", nota_minima)
+
+#2 pedir al usuario que cargue 5 productos en una lista 
+# mostrar la lista ordenada alfabeticamente. 
+#preguntar al usuario que producto desea eliminar y actualiza la lista. 
+
+#cargamos 5 productos en una lista 
+
+productos = []
+
+for i in range (5): 
+    prod =input(f"ingrese el producto {i+1}: ")
+    productos.append(prod)
+
+#mostramos la lista ordenada alfabeticamente usando sorted
+
+print("lista de productos ordenada alfabeticamente:")
+productos_ordenados = sorted(productos)
+print(productos_ordenados)
+
+eliminar = input ("¿Que producto desea eliminar de la lista?:")
+
+if eliminar in productos_ordenados: 
+    productos_ordenados.remove(eliminar)
+    print("producto eliminado.")
+else: 
+    print("ese producto no estaba en la lista.")
+
+print("lista actualizada:", productos_ordenados)
+
+#3 Generar una lista con 15 números enteros al azar entre 1 y 100.
+#Crear una lista con los pares y otra con los impares.
+#Mostrar cuántos números tiene cada lista.
+
+import random
+
+# Generar lista con 15 números al azar entre 1 y 100
+numeros = [random.randint(1, 100) for _ in range(15)]
+print("Lista de números:", numeros)
+
+# Crear listas de pares e impares
+pares = [n for n in numeros if n % 2 == 0]
+impares = [n for n in numeros if n % 2 != 0]
+
+# Mostrar resultados
+print("Números pares:", pares)
+print("Cantidad de pares:", len(pares))
+
+print("Números impares:", impares)
+print("Cantidad de impares:", len(impares))
+
+#4 Dada una lista con valores repetidos:
+# Crear una nueva lista sin elementos repetidos.
+# Mostrar el resultado
+
+# Lista con los valores repetidos
+lista = [4, 7, 2, 7, 4, 9, 2, 5, 9, 1, 5]
+
+print("Lista original:", lista)
+
+# Eliminamos los duplicados usando set y volver a lista
+lista_sin_repetidos = list(set(lista))
+
+print("Lista sin repetidos:", lista_sin_repetidos)
+
+#5 Crear una lista con los nombres de 8 estudiantes presentes en clase.
+# Preguntar al usuario si quiere agregar un nuevo estudiante o eliminar uno existente.
+# Mostrar la lista final actualizada.
+
+# Lista inicial con 8 estudiantes
+estudiantes = ["Ana", "Luis", "María", "Juan", "Sofía", "Pedro", "Lucía", "Diego"]
+print("Lista inicial de estudiantes:", estudiantes)
+
+# Preguntar al usuario qué desea hacer
+accion = input("¿Desea agregar un estudiante o eliminar uno? (agregar/eliminar): ").strip().lower()
+
+if accion == "agregar":
+    nuevo = input("Ingrese el nombre del estudiante a agregar: ").strip()
+    estudiantes.append(nuevo)
+    print(f"{nuevo} ha sido agregado a la lista.")
+elif accion == "eliminar":
+    eliminar = input("Ingrese el nombre del estudiante a eliminar: ").strip()
+    if eliminar in estudiantes:
+        estudiantes.remove(eliminar)
+        print(f"{eliminar} ha sido eliminado de la lista.")
+    else:
+        print(f"{eliminar} no se encuentra en la lista.")
+else:
+    print("Acción no reconocida. No se realizaron cambios.")
+
+# Mostrar la lista final
+print("Lista final de estudiantes:", estudiantes)
+
+#6 Dada una lista con 7 números, rotar todos los elementos una posición hacia la derecha (el
+#último pasa a ser el primero).
+
+# Lista original con 7 números
+numeros = [10, 20, 30, 40, 50, 60, 70]
+print("Lista original:", numeros)
+
+# Rotar una posición a la derecha
+rotada = [numeros[-1]] + numeros[:-1]
+
+print("Lista rotada a la derecha:", rotada) 
+
+#7) Crear una matriz (lista anidada) de 7x2 con las temperaturas mínimas y máximas de una semana.
+# Calcular el promedio de las mínimas y el de las máximas.
+# Mostrar en qué día se registró la mayor amplitud térmica.
+
+# Lista original con 7 números
+numeros = [10, 20, 30, 40, 50, 60, 70]
+print("Lista original:", numeros)
+
+# Rotar una posición a la derecha
+rotada = [numeros[-1]] + numeros[:-1]
+
+print("Lista rotada a la derecha:", rotada)
+
+#8) Crear una matriz con las notas de 5 estudiantes en 3 materias.
+# Mostrar el promedio de cada estudiante.
+# Mostrar el promedio de cada materia.
+
+# Matriz de notas: 5 estudiantes x 3 materias
+notas = [
+    [8, 7, 9],   # Estudiante 1
+    [6, 9, 7],   # Estudiante 2
+    [7, 8, 8],   # Estudiante 3
+    [9, 6, 10],  # Estudiante 4
+    [8, 7, 6]    # Estudiante 5
+]
+
+# Promedio de cada estudiante
+print("Promedio por estudiante:")
+for i, estudiante in enumerate(notas):
+    promedio = sum(estudiante) / len(estudiante)
+    print(f"Estudiante {i+1}: {promedio:.2f}")
+
+# Promedio de cada materia
+print("\nPromedio por materia:")
+num_materias = len(notas[0])
+for j in range(num_materias):
+    promedio_materia = sum(notas[i][j] for i in range(len(notas))) / len(notas)
+    print(f"Materia {j+1}: {promedio_materia:.2f}")
+          
+
+#9) Representar un tablero de Ta-Te-Ti como una lista de listas (3x3).
+# Inicializarlo con guiones "-" representando casillas vacías.
+# Permitir que dos jugadores ingresen posiciones (fila, columna) para colocar "X" o "O".
+# Mostrar el tablero después de cada jugada
+
+# Inicializar tablero 3x3 con "-"
+tablero = [["-" for _ in range(3)] for _ in range(3)]
+
+def mostrar_tablero(tablero):
+    for fila in tablero:
+        print(" ".join(fila))
+    print()
+
+# Mostrar tablero inicial
+print("Tablero inicial:")
+mostrar_tablero(tablero)
+
+# Juego para 2 jugadores
+turnos = 0
+while turnos < 9:
+    jugador = "X" if turnos % 2 == 0 else "O"
+    print(f"Turno del jugador {jugador}")
+    
+    # Pedir fila y columna
+    try:
+        fila = int(input("Ingrese la fila (0-2): "))
+        columna = int(input("Ingrese la columna (0-2): "))
+        
+        if tablero[fila][columna] == "-":
+            tablero[fila][columna] = jugador
+            mostrar_tablero(tablero)
+            turnos += 1
+        else:
+            print("Casilla ocupada, elija otra.")
+    except (ValueError, IndexError):
+        print("Entrada inválida. Ingrese números entre 0 y 2.")
+
+print("Juego finalizado.")
+
+#10 Una tienda registra las ventas de 4 productos durante 7 días, en una matriz de 4x7.
+# Mostrar el total vendido por cada producto.
+# Mostrar el día con mayores ventas totales.
+# Indicar cuál fue el producto más vendido en la semana.
+
+# Matriz de ventas: 4 productos x 7 días
+ventas = [
+    [10, 12, 11, 14, 13, 15, 12],  # Producto 1
+    [8, 9, 10, 7, 12, 11, 9],      # Producto 2
+    [5, 7, 6, 8, 7, 6, 7],         # Producto 3
+    [12, 14, 13, 15, 16, 14, 13]   # Producto 4
+]
+
+# Total vendido por cada producto
+print("Total vendido por cada producto:")
+totales_productos = []
+for i, producto in enumerate(ventas):
+    total = sum(producto)
+    totales_productos.append(total)
+    print(f"Producto {i+1}: {total} unidades")
+
+# Total vendido por día
+totales_dias = [sum(ventas[p][d] for p in range(4)) for d in range(7)]
+dia_max = totales_dias.index(max(totales_dias))  # día con mayores ventas
+print(f"\nDía con mayores ventas totales: Día {dia_max + 1} (Total: {totales_dias[dia_max]} unidades)")
+
+# Producto más vendido en la semana
+producto_max = totales_productos.index(max(totales_productos))
+print(f"Producto más vendido en la semana: Producto {producto_max + 1} (Total: {totales_productos[producto_max]} unidades)")
